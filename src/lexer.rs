@@ -8,10 +8,10 @@ pub fn lex(){
     loop {
         let text_input = io::stdin()
             .read_line(&mut text)
-            .expect("Couldn't read that shit");
+            .expect("Couldn't read that shit"); //loops the input part
 
         if text_input == 0{
-            break;
+            break; // breaks the input when pressed CTRL+D
         }
     }
 }

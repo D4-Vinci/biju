@@ -3,5 +3,5 @@ mod lexer;
 fn main() {
     println!("Hello, world!");
 
-    lexer::lex();
+    lexer::lex(); //calling the lexer file
 }
