@@ -1,8 +1,6 @@
 use std::io;
 
-pub fn lex(){
-    println!("Enter the code you want to enter: ");
-    
+pub fn lex() -> String{  
     let mut text = String::new();
 
     loop {
@@ -10,8 +8,11 @@ pub fn lex(){
             .read_line(&mut text)
             .expect("Couldn't read that shit"); //loops the input part
 
-        if text_input == 0{
+        if text_input == 0 {
             break; // breaks the input when pressed CTRL+D
         }
     }
+    println!("DEBUG: Exited loop! Caught {} bytes", text.len());
+
+    text //providing an output to the main file as the mod
 }
