@@ -1,13 +1,10 @@
 mod lexer;
 
 fn main() {
-    println!("Hello, world! Enter something \n");
+    println!("Enter the program:\n");
 
-    lexer::lex(); //calling the lexer file
+    lexer::categories(); //calling the lexer file
     
     //NOW MAKE IT POSSIBLE TO MAKE THE LEXER CHOP UP THE TEXTS
     
-    let saved_code = lexer::lex();
-
-    println!("\n{}", saved_code);
 }

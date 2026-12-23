@@ -1,8 +1,7 @@
 use std::io;
 
-pub fn lex() -> String{  
+fn lex() -> String {  
     let mut text = String::new();
-
     loop {
         let text_input = io::stdin()
             .read_line(&mut text)
@@ -14,19 +13,18 @@ pub fn lex() -> String{
     }
     println!("DEBUG: Exited loop! Caught {} bytes", text.len()); //showing count of the data
                                                                  //characters
-
-    text //providing an output to the main file as the mod
+    
+    text
 
 }
 
-pub fn categories() {
-    let mut seperate = String::new();
+pub fn categories(){
+    let seperate = lex();
     
-    let mut words: Vec<String> = Vec::new();
-
-    for word in seperate.split_whitespace(){
-        words.push("{word}".to_string());                   //taking in the separate words
-    }
-
-    println!("{:?}", words);
+    let words: Vec<String> = seperate
+        .split_whitespace()
+        .map(|s| s.to_string())
+        .collect();
+    
+        println!("{:?}", words);
 }
