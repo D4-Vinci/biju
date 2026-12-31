@@ -19,6 +19,5 @@ fn main() {
                                                                  //characters
     lexer::categories(&text); //calling the lexer file
     
-    //NOW MAKE IT POSSIBLE TO MAKE THE LEXER CHOP UP THE TEXTS
     
 }
