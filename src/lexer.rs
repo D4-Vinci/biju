@@ -6,14 +6,37 @@ enum Tokens {       //Putting in the specific things
     Unknown(char)   //Might add more such as keywords
 }
 
-pub fn categories(text: &str){
-    let seperate = text;
+pub fn categories(text: &str) -> Vec<Tokens>{
+    let mut tokens = Vec::new();
+    let mut chars = text.chars().peekable();
+    
+    while let Some(&ch) = chars.peek() {
+        match ch {
+            c if c.is_whitespace() => { //Checks for whitespace
+                chars.next();           //Skips if it is a whitespace
+            }
+        }
+        
+        '0'..='9' => {                                  //Checks if the current character
+            let mut num_str = String::new();            //is digit of consicutive digits
+            
+            while let Some(&digit) = chars.peek() {
+                if digit.is_ascii_digit(){
+                    num_str.push(digit);
+                    chars.next();                       //Consumes the very next digit
+                }
+                else{
+                    break;
+                }
+            }
 
-    let words: Vec<String> = seperate
-        .split_whitespace()
-        .map(|s| s.to_string())
-        .collect();
+            let num = num_str.parse::<i32>().unwrap();
+            tokens.push(Tokens::NUmber(num));
+        }
+
+    }
 
 
-    println!("{:?}", words);
+
+    tokens
 }
