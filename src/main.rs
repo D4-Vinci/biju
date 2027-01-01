@@ -15,9 +15,12 @@ fn main() {
             break; // breaks the input when pressed CTRL+D
         }
     }
+
+    let tokens = lexer::categories(&text); //calling the lexer file
+    
+    println!("{:#?}", tokens);
     println!("DEBUG: Exited loop! Caught {} bytes", text.len()); //showing count of the data
                                                                  //characters
-    lexer::categories(&text); //calling the lexer file
     
     
 }
