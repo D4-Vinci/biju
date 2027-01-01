@@ -19,7 +19,7 @@ fn main() {
 
     let tokens = lexer::categories(&text); //calling the lexer file
     
-    println!("{:#?}", tokens);
+    println!("{:?}", tokens);
     println!("DEBUG: Exited loop! Caught {} bytes", text.len()); //showing count of the data
                                                                  //characters
     let error = error_sheet::lexing(&tokens);
