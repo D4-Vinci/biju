@@ -1,5 +1,6 @@
 use std::io;
 
+mod error_sheet;
 mod lexer;
 
 fn main() {
@@ -21,6 +22,7 @@ fn main() {
     println!("{:#?}", tokens);
     println!("DEBUG: Exited loop! Caught {} bytes", text.len()); //showing count of the data
                                                                  //characters
+    let error = error_sheet::lexing(&tokens);
+    println!("{} errors were found", error);
     
-   //All the development is done by D4-Vinci on github pt2
 }
