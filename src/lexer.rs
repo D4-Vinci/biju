@@ -48,7 +48,7 @@ pub fn categories(text: &str) -> Vec<Tokens>{
                 tokens.push(Tokens::Word(word));
             }
 
-            '+'|'-'|'*'|'/'|'=' => {
+            '+'|'-'|'*'|'/'|'='|'%'|'{'|'}'|'('|')' => {
                 tokens.push(Tokens::Symbol(ch));             //Just catch special characters
                 chars.next();
             }
