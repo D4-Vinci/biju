@@ -22,5 +22,5 @@ fn main() {
     println!("DEBUG: Exited loop! Caught {} bytes", text.len()); //showing count of the data
                                                                  //characters
     
-   //All the development is done by D4-Vinci on github 
+   //All the development is done by D4-Vinci on github pt2
 }
